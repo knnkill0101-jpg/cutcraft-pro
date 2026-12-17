@@ -1,0 +1,23 @@
+{
+  "name": "cutcraft-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CutCraft Pro — CapCut-Grade Cross-Platform Video Editor & Live AI Studio (by @3DkenArt)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:pwa": "vite build --mode pwa",
+    "build:single": "BUILD_SINGLE=1 vite build --mode single",
+    "build": "npm run typecheck && npm run build:pwa && npm run build:single"
+  },
+  "dependencies": {
+    "mp4-muxer": "^5.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}

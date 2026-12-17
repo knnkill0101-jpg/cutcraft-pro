@@ -1,0 +1,12 @@
+node_modules/
+dist-pwa/
+dist-single/
+dist-gh-pages/
+release/apps/
+release/*.html
+release/*.pdf
+native-android/assets/
+native-android/build/
+native-ios/*/www/
+*.keystore
+.DS_Store

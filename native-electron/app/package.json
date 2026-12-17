@@ -1,0 +1,9 @@
+{
+  "name": "cutcraft-pro",
+  "productName": "CutCraft Pro",
+  "version": "1.0.0",
+  "description": "CutCraft Pro — CapCut-Grade Cross-Platform Video Editor & Live AI Studio (by @3DkenArt)",
+  "main": "main.cjs",
+  "author": "by @3DkenArt",
+  "license": "SEE LICENSE.txt"
+}

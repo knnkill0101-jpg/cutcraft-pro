@@ -1,0 +1,16 @@
+CutCraft Pro v1.0.0 — iPhone & iPad (iOS) Kurulum Rehberi (by @3DkenArt)
+=========================================================================
+
+YÖNTEM 1 (ÖNERİLEN — XCODE İLE TEK TIK NATIVE UYGULAMA KURULUMU):
+1. Mac bilgisayarınızda "CutCraftPro-iOS-Cevrimdisi-Xcode.zip" dosyasını açın.
+2. Klasör içindeki "CutCraftPro.xcodeproj" dosyasına çift tıklayarak Xcode ile açın.
+3. iPhone veya iPad'inizi kabloyla Mac'e bağlayın, Xcode üst çubuğundan cihazınızı seçin
+   ve Signing & Capabilities kısmından Apple ID'nizi (Personal Team ücretsiz) seçin.
+4. Play (▶) butonuna basın: CutCraft Pro telefonunuza gerçek native iOS uygulaması olarak
+   kurulur (Safari/tarayıcı açmaz, cutcraft:// yerel protokolü ile çevrimdışı çalışır,
+   videoları doğrudan Fotoğraflar/Dosyalar paylaşım menüsüne aktarır, AI bağlantısı CORS olmadan çalışır).
+
+YÖNTEM 2 (BİLGİSAYAR / XCODE OLMADAN ANINDA KULLANIM — TEK DOSYA HTML):
+1. "CutCraft-Pro-iOS-Cevrimdisi.html" dosyasını iPhone/iPad'inize indirin (Dosyalar uygulamasına kaydedin).
+2. Dosyayı Safari veya Documents by Readdle içinde açıp Ana Ekrana Ekle diyebilirsiniz.
+   İnternet gerektirmeden açılır, Dahili Akıllı AI ile çevrimdışı kurgu yapar.

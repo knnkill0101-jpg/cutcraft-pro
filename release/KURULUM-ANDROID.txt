@@ -1,0 +1,10 @@
+CutCraft Pro v1.0.0 — Android Kurulum Rehberi (by @3DkenArt)
+==============================================================
+
+1. "CutCraftPro-Android.apk" dosyasını Android telefon/tabletinize indirin.
+2. Dosyaya dokunun ve "Bilinmeyen kaynaklardan uygulama yüklemeye izin ver" uyarısını onaylayın.
+3. CutCraft Pro V1/V2/V3 imzalı native Android uygulaması olarak kurulacaktır:
+   - Dokunmatik çok katmanlı timeline, 48+ efekt, 35+ filtre, Chroma Key, Hız Rampası
+   - Çıktılar otomatik olarak "İndirilenler / CutCraftPro" klasörüne kaydedilir ve paylaşım menüsü açılır
+   - AI Stüdyo üzerinden Dahili Çevrimdışı AI veya kendi Gemini/OpenAI/Claude API anahtarınızla
+     CORS engeli olmadan canlı adım adım kurgu takibi yapabilirsiniz.

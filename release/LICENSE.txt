@@ -1,0 +1,23 @@
+================================================================================
+  CutCraft Pro — Ücretsiz Kullanım Lisansı / Free License
+  Geliştirici / Created by: @3DkenArt
+================================================================================
+
+[TÜRKÇE]
+Bu program by @3DkenArt tarafından geliştirilmiştir.
+Tüm telif hakları ve lisans koşulları yalnızca @3DkenArt'a aittir.
+
+- Bu yazılım tamamen ÜCRETSİZ (Free) kullanım amacıyla sunulmuştur.
+- Bu yazılım KESİNLİKLE SATILAMAZ, ücret karşılığı kiralanamaz, yeniden
+  paketlenerek ticari amaçla dağıtılamaz veya gelir elde etmek için
+  pazarlanamaz.
+- Kullanıcılar yazılımı kişisel Mac, iOS, Android, Windows ve Linux
+  cihazlarına indirip ücretsiz olarak kullanabilirler.
+
+Resmi Projeler & Bağlantılar / Official Links:
+- CardlyNFCScanner : https://cardlynfcscanner.com
+- RunnerDownloader : https://runner.cardlynfcscanner.com
+- Buy Me a Coffee  : https://buymeacoffee.com/knnkill
+
+Copyright © 2026 by @3DkenArt. Tüm hakları saklıdır.
+================================================================================

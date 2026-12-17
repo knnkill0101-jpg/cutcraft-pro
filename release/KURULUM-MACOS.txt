@@ -1,0 +1,12 @@
+CutCraft Pro v1.0.0 — macOS Kurulum Rehberi (by @3DkenArt)
+============================================================
+
+1. İşlemcinize uygun ZIP dosyasını açın:
+   - M1 / M2 / M3 / M4 Mac'ler için: CutCraftPro-macOS-AppleSilicon.zip
+   - Intel işlemcili Mac'ler için: CutCraftPro-macOS-Intel.zip
+2. İçinden çıkan "CutCraftPro.app" uygulamasını "Applications / Uygulamalar" klasörüne sürükleyin.
+3. İlk açılışta macOS Gatekeeper "tanınmayan geliştirici" uyarısı verirse:
+   - Uygulamaya Sağ Tık -> "Aç" deyin (veya Terminal'de: xattr -cr "/Applications/CutCraftPro.app").
+4. CutCraft Pro kendi bağımsız yerel penceresinde açılır; Cmd+O ile video/foto/ses açabilir,
+   AI Stüdyo -> AI Bağla menüsünden Gemini/OpenAI/Claude/Ollama veya Harici AI Köprüsünü
+   (http://127.0.0.1:47821) açıp editörü canlı takip edebilirsiniz!

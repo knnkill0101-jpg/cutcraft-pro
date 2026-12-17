@@ -1,0 +1,7 @@
+CutCraft Pro v1.0.0 — Linux (Ubuntu / Debian / Mint) Kurulumu
+================================================================
+
+1. Terminalde şu komutu çalıştırın:
+   sudo dpkg -i CutCraftPro-Linux-amd64.deb
+   (Eksik bağımlılık varsa: sudo apt-get install -f)
+2. Uygulamalar menüsünden "CutCraft Pro"yu başlatın veya terminalde "cutcraft-pro" yazın.
