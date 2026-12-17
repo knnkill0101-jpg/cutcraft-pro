@@ -7,16 +7,21 @@
   Buy Me a Coffee       : https://buymeacoffee.com/knnkill
 ======================================================================
 
-Kendi yerel penceresinde çalışan, çok katmanlı zaman çizelgesi, 48+ efekt,
-35+ LUT renk filtresi, 25+ geçiş, Chroma Key, Hız Rampası, Keyframe,
-Karaoke altyazı ve Canlı İzlemeli Yapay Zeka (AI) Stüdyosuna sahip
-CapCut düzeyinde video editörüdür.
+Kendi yerel penceresinde veya iPhone/iPad ana ekran uygulamasında çalışan;
+çok katmanlı zaman çizelgesi, 48+ efekt, 35+ LUT renk filtresi, 25+ geçiş,
+Chroma Key, Hız Rampası, Keyframe, Karaoke altyazı ve Canlı İzlemeli Yapay Zeka
+(AI) Stüdyosuna sahip CapCut düzeyinde video editörüdür.
+
+iPHONE / iPAD WEBDEN TEK TIKLA KURULUM (BİLGİSAYARSIZ — ÖNERİLEN):
+  • Safari Kurulum Sayfası : https://knnkill0101-jpg.github.io/cutcraft-pro/ios-kur.html
+  • .mobileconfig Profili  : https://knnkill0101-jpg.github.io/cutcraft-pro/CutCraftPro-iPhone-Kur.mobileconfig
+  • Canlı Web/PWA Uygulama : https://knnkill0101-jpg.github.io/cutcraft-pro/
 
 KLASÖRLER:
   • 1-macOS/            -> Apple Silicon (M1–M4) & Intel Mac (.app)
   • 2-Windows/          -> Windows 64-bit & 32-bit (.exe + Masaustune-Kur.bat)
   • 3-Android/          -> CutCraftPro-Android.apk (İmzalı, doğrudan kurulur)
-  • 4-iOS-iPhone-iPad/  -> Xcode SwiftUI Native Proje + Tek Dosya Çevrimdışı HTML
+  • 4-iOS-iPhone-iPad/  -> Safari 1-Tık .mobileconfig Profili + Xcode Native Proje + Tek HTML
   • 5-Linux/            -> CutCraftPro-Linux-amd64.deb
   • CutCraft-Pro.html   -> Her cihazda internet olmadan çift tıklayıp açılabilen
                            tek dosya hafif yedek sürüm!
