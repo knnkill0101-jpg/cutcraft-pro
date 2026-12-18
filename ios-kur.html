@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0D12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CutCraft Pro" />
+    <title>CutCraft Pro v1.0 — iOS (iPhone / iPad) Tek Tıkla Kurulum</title>
+    <link rel="icon" type="image/png" href="./icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #0B0D12;
+        --card: #141822;
+        --subtle: #1B2130;
+        --ink: #F1F5F9;
+        --muted: #94A3B8;
+        --accent: #00E5FF;
+        --accent-ink: #05111A;
+        --violet: #8B5CF6;
+        --border: #252E42;
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --warn-border: #F59E0B;
+        --warn-ink: #FDE68A;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #171E2E 0%, var(--bg) 55%);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(30px + env(safe-area-inset-bottom, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .hero img {
+        width: 68px;
+        height: 68px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .hero h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(139, 92, 246, 0.16);
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        color: #DDD6FE;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .warn-box {
+        display: none;
+        background: var(--warn-bg);
+        border: 1.5px solid var(--warn-border);
+        color: var(--warn-ink);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 13.5px;
+      }
+      .warn-box.show {
+        display: block;
+      }
+      .warn-box strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+      .btn-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 13px;
+        border: 1px solid transparent;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.08s ease, box-shadow 0.15s ease;
+      }
+      .btn:active {
+        transform: scale(0.985);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #00B8E6);
+        color: var(--accent-ink);
+        box-shadow: 0 6px 20px rgba(0, 229, 255, 0.28);
+      }
+      .btn-secondary {
+        background: var(--subtle);
+        color: var(--ink);
+        border-color: var(--border);
+      }
+      .btn-copy {
+        margin-top: 8px;
+        padding: 9px 12px;
+        font-size: 13px;
+        background: #1F2937;
+        color: #FEF3C7;
+        border: 1px solid var(--warn-border);
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .steps {
+        margin: 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 14px;
+      }
+      .steps li strong {
+        color: var(--accent);
+      }
+      .tip {
+        margin-top: 12px;
+        padding: 11px 13px;
+        border-radius: 12px;
+        background: var(--subtle);
+        border: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .links-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .link-pill {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: var(--subtle);
+        border: 1px solid var(--border);
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .footer {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--muted);
+        padding-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <div class="hero">
+          <img src="./icons/apple-touch-icon.png" alt="CutCraft Pro" />
+          <div>
+            <h1>CutCraft Pro v1.0 — iOS Kurulumu</h1>
+            <p>CapCut Düzeyinde Çok Katmanlı Video Editörü &amp; Canlı AI Stüdyosu</p>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge">%100 Cihaz İçi</span>
+          <span class="badge">Uçak Modunda Çevrimdışı</span>
+          <span class="badge">Ücretsiz (Free) • @3DkenArt</span>
+        </div>
+
+        <div class="btn-col">
+          <a class="btn btn-primary" href="./CutCraftPro-iPhone-Kur.mobileconfig">
+            <span>📲 iPhone / iPad'e Tek Tıkla Kur (.mobileconfig)</span>
+          </a>
+          <a class="btn btn-secondary" href="./?client=iphone">
+            <span>🚀 Uygulamayı Aç (Safari → Paylaş → Ana Ekrana Ekle)</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="webview-warn" class="warn-box" role="alert">
+        <strong>Google Drive veya Uygulama İçi Tarayıcıdasınız</strong>
+        iPhone'un kurulum profilini başlatabilmesi için bu sayfayı <b>Safari</b> içinde açmanız gerekir. Sağ alttaki pusula/Safari simgesine dokunun veya linki kopyalayıp Safari'ye yapıştırın.
+        <button id="copy-url-btn" type="button" class="btn btn-copy">📋 Kurulum Linkini Kopyala</button>
+      </section>
+
+      <section class="card">
+        <h2>3 Adımda Doğrudan Ana Ekrana Kurulum</h2>
+        <ol class="steps">
+          <li>
+            Safari'de yukarıdaki <strong>"iPhone / iPad'e Tek Tıkla Kur"</strong> butonuna dokunun ve çıkan uyarıda <strong>İzin Ver</strong> seçin.
+          </li>
+          <li>
+            iPhone <strong>Ayarlar</strong> uygulamasını açın → en üstteki <strong>Profil İndirildi</strong> satırına dokunun → sağ üstten <strong>Yükle</strong> deyin ve cihaz parolanızı girin.
+          </li>
+          <li>
+            Ana ekrana gelen <strong>CutCraft Pro</strong> ikonunu internet açıkken <strong>1 kez (2 saniye)</strong> açın. Service Worker tüm video editörü, efekt, LUT, ses ve Dahili Akıllı AI modüllerini cihaza önbellekler; sonrasında <strong>Uçak Modunda bile %100 çevrimdışı</strong> çalışır (bulut AI modelleri için yalnızca AI kullanırken internet gerekir).
+          </li>
+        </ol>
+        <div class="tip">
+          Alternatif olarak alttaki <b>Uygulamayı Aç</b> butonuyla CutCraft Pro'yu Safari'de açıp <b>Paylaş (kare+ok) → Ana Ekrana Ekle</b> seçeneğini de kullanabilirsiniz.
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>CutCraft Pro v1.0 • by @3DkenArt • Ücretsiz (Free) • Satılamaz</div>
+        <div class="links-grid">
+          <a class="link-pill" href="https://cardlynfcscanner.com" target="_blank" rel="noopener noreferrer">CardlyNFCScanner</a>
+          <a class="link-pill" href="https://runner.cardlynfcscanner.com" target="_blank" rel="noopener noreferrer">RunnerDownloader</a>
+          <a class="link-pill" href="https://buymeacoffee.com/knnkill" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isEmbeddedOrAlt = /CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|Line|MicroMessenger|wv\)/i.test(ua) ||
+          (isIOS && !/Safari/i.test(ua));
+        var warn = document.getElementById('webview-warn');
+        if (warn && (isEmbeddedOrAlt || !/Safari/i.test(ua))) {
+          warn.classList.add('show');
+        }
+        var copyBtn = document.getElementById('copy-url-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            var url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                copyBtn.textContent = '✅ Link Kopyalandı — Safari’ye Yapıştırın';
+              }).catch(function () {});
+            } else {
+              window.prompt('Safari’de açmak için kopyalayın:', url);
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
