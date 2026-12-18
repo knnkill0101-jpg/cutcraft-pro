@@ -1,12 +1,15 @@
 {
+  "id": "./",
   "name": "CutCraft Pro — Video Editör & Canlı AI Stüdyosu",
   "short_name": "CutCraft Pro",
   "description": "CapCut düzeyinde çok katmanlı video editörü ve canlı AI otomasyon stüdyosu — by @3DkenArt",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0B0D12",
   "theme_color": "#0B0D12",
+  "categories": ["photo", "video", "multimedia"],
   "icons": [
     {
       "src": "./icons/icon-192.png",

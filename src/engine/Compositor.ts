@@ -11,6 +11,7 @@ import { applyPostColorOverlays, buildCssFilterString } from './ColorEngine';
 import { applyVideoEffects } from './EffectsEngine';
 import { renderTransition } from './TransitionsEngine';
 import { applyChromaAndLumaKey, applyMaskToCanvas } from './ChromaAndMask';
+import { evaluateClipAnimation } from './AnimationsEngine';
 import { renderStickerClip, renderTextClip } from './TextAndStickers';
 import { renderDemoSceneToCanvas } from './SampleMediaGenerator';
 import { LiveAudioMixer } from './AudioEngine';
@@ -267,13 +268,58 @@ export class VideoCompositor {
     } else if (bg.mode === 'pattern') {
       ctx.fillStyle = bg.color1 || '#0b0d14';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = 'rgba(255,255,255,0.06)';
-      const step = Math.max(18, Math.round(w / 28));
-      for (let y = step / 2; y < h; y += step) {
-        for (let x = step / 2; x < w; x += step) {
+      const pid = bg.patternId || 'dots';
+      if (pid === 'grid') {
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.14)';
+        ctx.lineWidth = Math.max(1, w * 0.0015);
+        const step = Math.max(24, Math.round(w / 22));
+        for (let x = 0; x < w; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      } else if (pid === 'stripes') {
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        const step = Math.max(18, Math.round(w / 24));
+        for (let x = -h; x < w + h; x += step * 2) {
           ctx.beginPath();
-          ctx.arc(x, y, 2, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(x, 0); ctx.lineTo(x + step, 0); ctx.lineTo(x + step + h, h); ctx.lineTo(x + h, h);
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (pid === 'neon') {
+        const g = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.05, w * 0.5, h * 0.5, Math.max(w, h) * 0.7);
+        g.addColorStop(0, bg.color2 || '#1b1035');
+        g.addColorStop(1, '#05070b');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(0,229,255,0.28)';
+        ctx.lineWidth = Math.max(3, w * 0.004);
+        ctx.strokeRect(w * 0.03, h * 0.03, w * 0.94, h * 0.94);
+      } else if (pid === 'vignette') {
+        const g = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.2, w * 0.5, h * 0.5, Math.max(w, h) * 0.7);
+        g.addColorStop(0, bg.color2 || '#1f2937');
+        g.addColorStop(1, '#020408');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (pid === 'film') {
+        ctx.fillStyle = '#090b10';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        const step = Math.max(24, Math.round(h / 18));
+        for (let y = 10; y < h; y += step) {
+          ctx.fillRect(w * 0.02, y, w * 0.025, step * 0.55);
+          ctx.fillRect(w * 0.955, y, w * 0.025, step * 0.55);
+        }
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        const step = Math.max(18, Math.round(w / 28));
+        for (let y = step / 2; y < h; y += step) {
+          for (let x = step / 2; x < w; x += step) {
+            ctx.beginPath();
+            ctx.arc(x, y, 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
     } else {
@@ -282,23 +328,39 @@ export class VideoCompositor {
     }
     ctx.restore();
 
-    // 2. Order tracks bottom -> top (higher order index draws first so Video is bottom, Overlay above, Effect/Sticker/Text on top)
-    const tracksSorted = [...project.tracks].sort((a, b) => b.order - a.order);
+    // 2. Explicit visual Z-order: video (bottom) -> overlay -> sticker -> text -> effect/adjustment (top)
+    const LAYER_RANK: Record<string, number> = { video: 0, overlay: 1, sticker: 2, text: 3, effect: 4 };
+    const tracksSorted = [...project.tracks].sort((a, b) => {
+      const ra = LAYER_RANK[a.type] ?? 2;
+      const rb = LAYER_RANK[b.type] ?? 2;
+      return ra !== rb ? ra - rb : a.order - b.order;
+    });
     const trackMap = new Map(project.tracks.map((t) => [t.id, t]));
 
     for (const track of tracksSorted) {
       if (track.hidden || track.type === 'audio') continue;
 
       if (track.type === 'effect') {
-        // Apply global track-level effects & adjustments
+        // Apply global track-level effects & Adjustment Layers
         const activeFxClips = project.clips.filter(
           (c) => c.trackId === track.id && c.visible !== false && currentTime >= c.startTime && currentTime < c.startTime + c.duration
         );
         for (const fxClip of activeFxClips) {
+          const cssAdj = buildCssFilterString(fxClip.colorAdjust, fxClip.filter.id, fxClip.filter.intensity);
+          if (cssAdj !== 'none' || fxClip.type === 'adjustment') {
+            this.prepareBuffer(this.clipBufA, w, h);
+            this.clipBufA.getContext('2d')!.drawImage(ctx.canvas, 0, 0, w, h);
+            ctx.save();
+            ctx.clearRect(0, 0, w, h);
+            if (cssAdj !== 'none') ctx.filter = cssAdj;
+            ctx.drawImage(this.clipBufA, 0, 0, w, h);
+            ctx.filter = 'none';
+            ctx.restore();
+          }
           if (fxClip.effects.length > 0) {
             applyVideoEffects(ctx, w, h, fxClip.effects, currentTime);
           }
-          if (fxClip.filter.id !== 'none') {
+          if (fxClip.filter.id !== 'none' || fxClip.type === 'adjustment') {
             applyPostColorOverlays(ctx, w, h, fxClip);
           }
         }
@@ -438,9 +500,36 @@ export class VideoCompositor {
 
       if (asset.isSample && asset.kind === 'video') {
         const srcTime = computeSourceTimeForClip(clip, localTime, asset.duration);
-        renderDemoSceneToCanvas(bctx, w, h, asset.sampleTheme || 'cyber_city', srcTime);
-        boxW = w;
-        boxH = h;
+        const crop = tr.crop;
+        const hasCrop = crop.left > 0.001 || crop.top > 0.001 || crop.right > 0.001 || crop.bottom > 0.001;
+        if (hasCrop) {
+          this.prepareBuffer(this.clipBufA, w, h);
+          const aCtx = this.clipBufA.getContext('2d')!;
+          aCtx.clearRect(0, 0, w, h);
+          renderDemoSceneToCanvas(aCtx, w, h, asset.sampleTheme || 'cyber_city', srcTime);
+          const sx = w * crop.left;
+          const sy = h * crop.top;
+          const cw = Math.max(1, w * (1 - crop.left - crop.right));
+          const ch = Math.max(1, h * (1 - crop.top - crop.bottom));
+          const fitRatio = Math.min(w / cw, h / ch);
+          const scaleFactor = isMainVideo ? fitRatio : fitRatio * 0.55;
+          const dw = cw * scaleFactor;
+          const dh = ch * scaleFactor;
+          boxW = dw;
+          boxH = dh;
+          bctx.drawImage(this.clipBufA, sx, sy, cw, ch, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        } else {
+          renderDemoSceneToCanvas(bctx, w, h, asset.sampleTheme || 'cyber_city', srcTime);
+          boxW = isMainVideo ? w : w * 0.55;
+          boxH = isMainVideo ? h : h * 0.55;
+          if (!isMainVideo) {
+            // Re-render scaled PIP procedural scene neatly centered
+            this.prepareBuffer(this.clipBufA, w, h);
+            this.clipBufA.getContext('2d')!.drawImage(buf, 0, 0, w, h);
+            bctx.clearRect(0, 0, w, h);
+            bctx.drawImage(this.clipBufA, (w - boxW) / 2, (h - boxH) / 2, boxW, boxH);
+          }
+        }
       } else {
         const el = this.mediaElements.get(asset.id);
         let sw = 0;
@@ -472,17 +561,20 @@ export class VideoCompositor {
       bctx.filter = 'none';
       bctx.restore();
 
-      // Fast downscaled blur background fill mode when main video has letterbox bars
-      if (isMainVideo && project.background.mode === 'blur' && (boxW < w - 4 || boxH < h - 4)) {
+      // Fast downscaled blur background fill mode when main video leaves backdrop visible
+      const scaledW = boxW * Math.abs(tr.scaleX);
+      const scaledH = boxH * Math.abs(tr.uniformScale ? tr.scaleX : tr.scaleY);
+      if (isMainVideo && project.background.mode === 'blur' && (scaledW < w - 4 || scaledH < h - 4 || Math.abs(tr.x) > 0.01 || Math.abs(tr.y) > 0.01)) {
         this.prepareBuffer(this.blurThumbBuf, 96, 96);
         const btCtx = this.blurThumbBuf.getContext('2d')!;
         btCtx.clearRect(0, 0, 96, 96);
         btCtx.save();
-        btCtx.filter = 'blur(4px) brightness(0.7)';
+        const blurPx = Math.max(2, Math.round((project.background.blurAmount || 24) * 0.35));
+        btCtx.filter = `blur(${blurPx}px) brightness(0.72)`;
         btCtx.drawImage(buf, 0, 0, 96, 96);
         btCtx.restore();
         destCtx.save();
-        destCtx.drawImage(this.blurThumbBuf, -w * 0.12, -h * 0.12, w * 1.24, h * 1.24);
+        destCtx.drawImage(this.blurThumbBuf, -w * 0.14, -h * 0.14, w * 1.28, h * 1.28);
         destCtx.restore();
       }
 
@@ -505,16 +597,19 @@ export class VideoCompositor {
       }
     }
 
-    // Apply Transform (x, y, scale, flip, rotation, opacity, blendMode) onto destCtx
-    const cx = w * (0.5 + tr.x);
-    const cy = h * (0.5 + tr.y);
-    const sx = (tr.flipH ? -1 : 1) * tr.scaleX;
-    const sy = (tr.flipV ? -1 : 1) * (tr.uniformScale ? tr.scaleX : tr.scaleY);
-    const rotRad = (tr.rotation * Math.PI) / 180;
+    // Apply Keyframed Transform + CapCut Clip Animations onto destCtx
+    const anim = clip.type !== 'text' ? evaluateClipAnimation(clip, localTime) : null;
+    const cx = w * (0.5 + tr.x + (anim?.dx ?? 0));
+    const cy = h * (0.5 + tr.y + (anim?.dy ?? 0));
+    const finalScaleX = tr.scaleX * (anim?.scaleX ?? 1);
+    const finalScaleY = (tr.uniformScale ? tr.scaleX : tr.scaleY) * (anim?.scaleY ?? 1);
+    const sx = (tr.flipH ? -1 : 1) * finalScaleX;
+    const sy = (tr.flipV ? -1 : 1) * finalScaleY;
+    const rotRad = ((tr.rotation + (anim?.rotation ?? 0)) * Math.PI) / 180;
 
     destCtx.save();
     destCtx.globalCompositeOperation = clip.blendMode === 'normal' ? 'source-over' : clip.blendMode;
-    destCtx.globalAlpha = Math.max(0, Math.min(1, tr.opacity));
+    destCtx.globalAlpha = Math.max(0, Math.min(1, tr.opacity * (anim?.opacity ?? 1)));
     destCtx.translate(cx, cy);
     destCtx.rotate(rotRad);
     destCtx.scale(sx, sy);
@@ -525,8 +620,8 @@ export class VideoCompositor {
       clipId: clip.id,
       cx,
       cy,
-      halfW: (boxW * Math.abs(tr.scaleX)) / 2,
-      halfH: (boxH * Math.abs(tr.uniformScale ? tr.scaleX : tr.scaleY)) / 2,
+      halfW: (boxW * Math.abs(finalScaleX)) / 2,
+      halfH: (boxH * Math.abs(finalScaleY)) / 2,
       rotationRad: rotRad,
     };
   }

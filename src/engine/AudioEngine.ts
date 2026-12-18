@@ -4,22 +4,47 @@ export interface SfxPresetDef {
   id: string;
   nameTr: string;
   nameEn: string;
-  category: 'sfx' | 'music';
+  category: 'trans' | 'gaming' | 'vlog' | 'cinema' | 'music';
   duration: number;
 }
 
 export const BUILTIN_AUDIO_PRESETS: SfxPresetDef[] = [
-  { id: 'whoosh', nameTr: 'Hızlı Geçiş (Whoosh)', nameEn: 'Whoosh Swoosh', category: 'sfx', duration: 0.7 },
-  { id: 'glitch_zap', nameTr: 'Glitch Çarpma', nameEn: 'Glitch Zap', category: 'sfx', duration: 0.5 },
-  { id: 'boom_drop', nameTr: 'Sinematik Bas Patlama', nameEn: 'Cinema Boom', category: 'sfx', duration: 1.6 },
-  { id: 'pop_click', nameTr: 'Balon Pop', nameEn: 'Bubble Pop', category: 'sfx', duration: 0.25 },
-  { id: 'riser', nameTr: 'Gerilim Yükselici', nameEn: 'Riser Swell', category: 'sfx', duration: 2.0 },
-  { id: 'shutter', nameTr: 'Kamera Deklanşör', nameEn: 'Camera Shutter', category: 'sfx', duration: 0.35 },
-  { id: 'bell_ding', nameTr: 'Bildirim Zili', nameEn: 'Notification Ding', category: 'sfx', duration: 0.9 },
-  { id: 'cash_chime', nameTr: 'Başarı Çanı', nameEn: 'Success Chime', category: 'sfx', duration: 0.8 },
+  // Transitions & Swoosh (6)
+  { id: 'whoosh', nameTr: 'Hızlı Geçiş (Whoosh)', nameEn: 'Whoosh Swoosh', category: 'trans', duration: 0.7 },
+  { id: 'riser', nameTr: 'Gerilim Yükselici', nameEn: 'Riser Swell', category: 'trans', duration: 2.0 },
+  { id: 'glitch_zap', nameTr: 'Glitch Çarpma', nameEn: 'Glitch Zap', category: 'trans', duration: 0.5 },
+  { id: 'record_scratch', nameTr: 'Plak Durdurma', nameEn: 'Record Scratch', category: 'trans', duration: 0.65 },
+  { id: 'snap_whip', nameTr: 'Kamçı Şaklatma', nameEn: 'Whip Snap', category: 'trans', duration: 0.45 },
+  { id: 'reverse_suck', nameTr: 'Ters Emme Geçiş', nameEn: 'Reverse Vacuum', category: 'trans', duration: 0.9 },
+
+  // Gaming (6)
+  { id: 'laser_pew', nameTr: 'Lazer Atışı (Pew)', nameEn: 'Laser Pew', category: 'gaming', duration: 0.45 },
+  { id: 'coin_collect', nameTr: 'Altın Toplama', nameEn: 'Coin Pickup', category: 'gaming', duration: 0.5 },
+  { id: 'level_up', nameTr: 'Seviye Atlama', nameEn: 'Level Up', category: 'gaming', duration: 1.1 },
+  { id: 'sword_slash', nameTr: 'Kılıç Darbesi', nameEn: 'Sword Slash', category: 'gaming', duration: 0.55 },
+  { id: 'power_shield', nameTr: 'Kalkan Güçlenmesi', nameEn: 'Power Shield', category: 'gaming', duration: 0.95 },
+  { id: 'hit_marker', nameTr: 'Vuruş İşareti (Hit)', nameEn: 'Hit Marker', category: 'gaming', duration: 0.2 },
+
+  // Vlog & Social (6)
+  { id: 'pop_click', nameTr: 'Balon Pop', nameEn: 'Bubble Pop', category: 'vlog', duration: 0.25 },
+  { id: 'shutter', nameTr: 'Kamera Deklanşör', nameEn: 'Camera Shutter', category: 'vlog', duration: 0.35 },
+  { id: 'bell_ding', nameTr: 'Bildirim Zili', nameEn: 'Notification Ding', category: 'vlog', duration: 0.9 },
+  { id: 'cash_chime', nameTr: 'Başarı Çanı', nameEn: 'Success Chime', category: 'vlog', duration: 0.8 },
+  { id: 'typing_keys', nameTr: 'Klavye Yazma', nameEn: 'Keyboard Type', category: 'vlog', duration: 1.4 },
+  { id: 'applause', nameTr: 'Kalabalık Alkış', nameEn: 'Crowd Applause', category: 'vlog', duration: 2.2 },
+
+  // Cinema & Atmosphere (5)
+  { id: 'boom_drop', nameTr: 'Sinematik Bas Patlama', nameEn: 'Cinema Boom', category: 'cinema', duration: 1.6 },
+  { id: 'bass_hit', nameTr: 'Sub-Bas Vuruş (808)', nameEn: '808 Bass Hit', category: 'cinema', duration: 1.2 },
+  { id: 'heartbeat', nameTr: 'Kalp Atışı', nameEn: 'Heartbeat', category: 'cinema', duration: 1.8 },
+  { id: 'clock_tick', nameTr: 'Saat Tik-Tak', nameEn: 'Clock Tick', category: 'cinema', duration: 2.0 },
+  { id: 'rain_ambience', nameTr: 'Yağmur Atmosferi', nameEn: 'Rain Ambience', category: 'cinema', duration: 3.0 },
+
+  // Music Loops (5)
   { id: 'lofi_beat', nameTr: 'Lo-Fi Chill Beat (10s)', nameEn: 'Lo-Fi Chill Beat (10s)', category: 'music', duration: 10 },
   { id: 'trap_pulse', nameTr: 'Enerjik Trap Beat (10s)', nameEn: 'Energetic Trap (10s)', category: 'music', duration: 10 },
   { id: 'synth_wave', nameTr: 'Synthwave Arp (10s)', nameEn: 'Synthwave Arp (10s)', category: 'music', duration: 10 },
+  { id: 'phonk_drift', nameTr: 'Phonk Drift Bas (10s)', nameEn: 'Phonk Drift (10s)', category: 'music', duration: 10 },
   { id: 'cinema_pad', nameTr: 'Sinematik Atmosfer (10s)', nameEn: 'Cinema Drone (10s)', category: 'music', duration: 10 },
 ];
 
@@ -206,6 +231,98 @@ export function synthesizePresetWav(presetId: string): { blob: Blob; waveform: n
         const bass = Math.sign(Math.sin(2 * Math.PI * (notes[idx] * 0.5) * t)) * 0.22;
         const lead = Math.sin(2 * Math.PI * notes[idx] * 2 * t) * 0.24;
         s = bass + lead;
+        break;
+      }
+      case 'record_scratch': {
+        const freq = 420 - 300 * Math.abs(Math.sin(u * Math.PI * 3));
+        s = Math.sin(2 * Math.PI * freq * t + Math.sin(t * 95) * 2) * (1 - u) * 0.7;
+        break;
+      }
+      case 'snap_whip': {
+        const env = Math.exp(-t * 18);
+        s = ((Math.random() * 2 - 1) * 0.65 + Math.sin(2 * Math.PI * (900 - 650 * u) * t) * 0.5) * env;
+        break;
+      }
+      case 'reverse_suck': {
+        const env = Math.pow(u, 2.2);
+        s = ((Math.random() * 2 - 1) * 0.35 + Math.sin(2 * Math.PI * (90 + 780 * env) * t) * 0.5) * env;
+        break;
+      }
+      case 'laser_pew': {
+        const freq = 1400 * Math.exp(-u * 3.8) + 120;
+        s = Math.sin(2 * Math.PI * freq * t) * (1 - u) * 0.75;
+        break;
+      }
+      case 'coin_collect': {
+        const f = u < 0.28 ? 987.77 : 1318.51;
+        s = Math.sin(2 * Math.PI * f * t) * Math.exp(-u * 4.5) * 0.7;
+        break;
+      }
+      case 'level_up': {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const n = notes[Math.min(3, Math.floor(u * 4))];
+        s = Math.sin(2 * Math.PI * n * t) * (1 - u * 0.4) * 0.65;
+        break;
+      }
+      case 'sword_slash': {
+        const env = Math.exp(-u * 6);
+        const metallic = Math.sin(2 * Math.PI * (2400 - 1100 * u) * t) * 0.4;
+        const swoosh = (Math.random() * 2 - 1) * 0.55;
+        s = (metallic + swoosh) * env;
+        break;
+      }
+      case 'power_shield': {
+        const f = 220 + 620 * u;
+        s = (Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(2 * Math.PI * (f * 1.5) * t)) * Math.sin(u * Math.PI) * 0.48;
+        break;
+      }
+      case 'hit_marker': {
+        const env = Math.exp(-t * 32);
+        s = (Math.sin(2 * Math.PI * 1850 * t) * 0.6 + (Math.random() * 2 - 1) * 0.5) * env;
+        break;
+      }
+      case 'typing_keys': {
+        const step = (t * 9) % 1;
+        const click = step < 0.08 ? Math.sin(2 * Math.PI * 1200 * step) * 0.6 + (Math.random() * 2 - 1) * 0.3 : 0;
+        s = click;
+        break;
+      }
+      case 'applause': {
+        const band = (Math.random() * 2 - 1) * 0.42 * (0.65 + 0.35 * Math.sin(t * 9));
+        s = band * Math.min(1, u * 4) * Math.min(1, (1 - u) * 3);
+        break;
+      }
+      case 'bass_hit': {
+        const env = Math.exp(-t * 3.1);
+        const freq = 95 * Math.exp(-t * 6) + 38;
+        s = Math.tanh(Math.sin(2 * Math.PI * freq * t) * 1.8) * env * 0.85;
+        break;
+      }
+      case 'heartbeat': {
+        const cycle = (t * 1.2) % 1;
+        const lub = cycle < 0.16 ? Math.sin(2 * Math.PI * 58 * cycle) * Math.exp(-cycle * 18) : 0;
+        const dub = cycle > 0.24 && cycle < 0.4 ? Math.sin(2 * Math.PI * 48 * (cycle - 0.24)) * Math.exp(-(cycle - 0.24) * 18) : 0;
+        s = (lub + dub) * 0.9;
+        break;
+      }
+      case 'clock_tick': {
+        const beat = (t * 2) % 1;
+        const freq = Math.floor(t * 2) % 2 === 0 ? 1600 : 1200;
+        s = beat < 0.03 ? Math.sin(2 * Math.PI * freq * beat) * Math.exp(-beat * 90) * 0.8 : 0;
+        break;
+      }
+      case 'rain_ambience': {
+        const white = (Math.random() * 2 - 1) * 0.26;
+        const drop = ((t * 17) % 1) < 0.02 ? Math.sin(2 * Math.PI * 1900 * t) * 0.14 : 0;
+        s = (white + drop) * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4);
+        break;
+      }
+      case 'phonk_drift': {
+        const beat = (t * 2.15) % 1;
+        const cowbell = [540, 810, 640, 540][Math.floor(t * 4.3) % 4];
+        const kick = Math.sin(2 * Math.PI * (140 * Math.exp(-beat * 16) + 40) * beat) * Math.exp(-beat * 7) * 0.7;
+        const cb = Math.sin(2 * Math.PI * cowbell * t) * Math.exp(-((t * 4.3) % 1) * 9) * 0.28;
+        s = Math.tanh(kick + cb);
         break;
       }
       default: {

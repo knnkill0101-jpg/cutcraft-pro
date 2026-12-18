@@ -55,7 +55,7 @@ for (const rel of relFiles) {
   hash.update(fs.readFileSync(path.join(DIST_PWA, rel)));
 }
 const digest10 = hash.digest('hex').slice(0, 10);
-const cacheName = `cutcraft-v1-${digest10}`;
+const cacheName = `cutcraft-v2-${digest10}`;
 
 const precacheUrls = ['./', ...relFiles.map((f) => `./${f}`)];
 

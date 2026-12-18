@@ -22,6 +22,7 @@ export interface AIStudioCallbacks {
   capturePreviewDataUrl: () => string | undefined;
   seekTo: (t: number) => void;
   onToast: (msg: string) => void;
+  onCloseSheet?: () => void;
 }
 
 export class AIStudioPanel {
@@ -298,6 +299,7 @@ export class AIStudioPanel {
       )
       .join('');
 
+    const isExpanded = this.container.classList.contains('mob-expanded');
     this.container.innerHTML = `
       <div class="cc-ai-panel">
         <div class="cc-ai-header">
@@ -308,9 +310,13 @@ export class AIStudioPanel {
               <div>${statusBadge}</div>
             </div>
           </div>
-          <button type="button" class="cc-btn cc-btn-sm ${this.showSettings ? 'cc-btn-primary' : 'cc-btn-ghost'}" id="cc-ai-toggle-cfg">
-            ⚙ ${this.showSettings ? 'Ayarları Gizle' : 'AI Bağla'}
-          </button>
+          <div class="cc-ai-hdr-actions">
+            <button type="button" class="cc-btn cc-btn-sm ${this.showSettings ? 'cc-btn-primary' : 'cc-btn-ghost'}" id="cc-ai-toggle-cfg">
+              ⚙ ${this.showSettings ? 'Gizle' : 'AI Bağla'}
+            </button>
+            <button type="button" class="cc-icon-btn cc-sheet-mob-only" id="cc-ai-expand-btn" title="${isExpanded ? 'Küçült' : 'Genişlet'}">${isExpanded ? '⬇' : '⬆'}</button>
+            <button type="button" class="cc-icon-btn cc-sheet-mob-only" id="cc-ai-close-btn" title="Kapat">✕</button>
+          </div>
         </div>
 
         ${settingsHtml}
@@ -361,6 +367,15 @@ export class AIStudioPanel {
   private bindEvents(): void {
     const trackerSlot = this.container.querySelector('#cc-ai-tracker-slot');
     if (trackerSlot) this.bindTrackerEvents(trackerSlot);
+
+    this.container.querySelector('#cc-ai-expand-btn')?.addEventListener('click', () => {
+      this.container.classList.toggle('mob-expanded');
+      this.render();
+    });
+    this.container.querySelector('#cc-ai-close-btn')?.addEventListener('click', () => {
+      this.container.classList.remove('mob-expanded');
+      this.cb.onCloseSheet?.();
+    });
 
     this.container.querySelector('#cc-ai-toggle-cfg')?.addEventListener('click', () => {
       this.showSettings = !this.showSettings;

@@ -109,6 +109,113 @@ export function renderDemoSceneToCanvas(
       ctx.closePath();
       ctx.fill();
     }
+  } else if (theme === 'gaming_arena') {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#14081f');
+    g.addColorStop(0.55, '#2b0f3e');
+    g.addColorStop(1, '#091124');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    // Hexagon battle floor lines
+    ctx.strokeStyle = 'rgba(255, 59, 107, 0.35)';
+    ctx.lineWidth = Math.max(1.5, w * 0.0025);
+    const shift = (t * 60) % 64;
+    for (let y = h * 0.55; y < h; y += 32) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+    for (let x = -shift; x < w + 64; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 + (x - w * 0.5) * 0.4, h * 0.55);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    // Rotating energy reticle
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.42);
+    ctx.rotate(t * 0.9);
+    const r = Math.min(w, h) * 0.22;
+    ctx.strokeStyle = '#00e5ff';
+    ctx.lineWidth = Math.max(3, w * 0.004);
+    ctx.setLineDash([r * 0.45, r * 0.2]);
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#ff3b6b';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  } else if (theme === 'space_galaxy') {
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    g.addColorStop(0, '#3b0764');
+    g.addColorStop(0.45, '#1e1b4b');
+    g.addColorStop(1, '#020617');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    // Starfield parallax
+    for (let i = 0; i < 65; i++) {
+      const sx = (((Math.sin(i * 91.7) * 43758.5) % 1 + 1) % 1) * w;
+      const sy = (((Math.cos(i * 47.3) * 23421.1 + t * 0.08 * (1 + (i % 3))) % 1 + 1) % 1) * h;
+      const sr = (1 + (i % 3) * 1.1) * (w / 1080);
+      ctx.fillStyle = i % 5 === 0 ? '#00e5ff' : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(sx, sy, Math.max(1, sr), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Glowing planet ring
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.46);
+    const pg = ctx.createRadialGradient(-20, -20, 4, 0, 0, Math.min(w, h) * 0.16);
+    pg.addColorStop(0, '#38bdf8');
+    pg.addColorStop(0.7, '#7c3aed');
+    pg.addColorStop(1, '#1e1b4b');
+    ctx.fillStyle = pg;
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.rotate(-0.28 + Math.sin(t * 0.6) * 0.05);
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
+    ctx.lineWidth = Math.max(3, w * 0.005);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, Math.min(w, h) * 0.28, Math.min(w, h) * 0.065, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  } else if (theme === 'golden_mountains') {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#0f172a');
+    g.addColorStop(0.42, '#f97316');
+    g.addColorStop(0.68, '#fde047');
+    g.addColorStop(1, '#451a03');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    const sx = w * 0.5;
+    const sy = h * (0.42 - Math.sin(t * 0.3) * 0.02);
+    ctx.fillStyle = 'rgba(255, 251, 235, 0.9)';
+    ctx.beginPath();
+    ctx.arc(sx, sy, Math.min(w, h) * 0.12, 0, Math.PI * 2);
+    ctx.fill();
+    // Parallax mountain ridges
+    const ridges = [
+      { y: 0.56, col: '#7c2d12', spd: 12 },
+      { y: 0.66, col: '#431407', spd: 20 },
+      { y: 0.78, col: '#1c0a00', spd: 30 },
+    ];
+    ridges.forEach((rg, idx) => {
+      ctx.fillStyle = rg.col;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w + 40; x += 40) {
+        const py = h * rg.y - Math.abs(Math.sin(x * 0.008 + idx * 1.4 + t * 0.08 * (idx + 1))) * h * 0.14;
+        ctx.lineTo(x, py);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+    });
   } else {
     // Studio Motion Abstract ('neon_studio')
     const g = ctx.createLinearGradient(0, 0, w, h);
@@ -146,6 +253,61 @@ export function renderDemoSceneToCanvas(
   }
 
   ctx.restore();
+}
+
+export interface StockPresetDef {
+  id: string;
+  nameTr: string;
+  kind: 'video' | 'image';
+  sampleTheme?: string;
+  duration: number;
+  swatch: string;
+}
+
+export const STOCK_PRESETS: StockPresetDef[] = [
+  { id: 'stk_cyber', nameTr: 'Siber Şehir Döngü', kind: 'video', sampleTheme: 'cyber_city', duration: 5, swatch: 'linear-gradient(135deg,#00e5ff,#7c5cff)' },
+  { id: 'stk_gaming', nameTr: 'Oyun Arenası HUD', kind: 'video', sampleTheme: 'gaming_arena', duration: 5, swatch: 'linear-gradient(135deg,#ff3b6b,#7c3aed)' },
+  { id: 'stk_space', nameTr: 'Uzay & Gezegen', kind: 'video', sampleTheme: 'space_galaxy', duration: 5, swatch: 'linear-gradient(135deg,#38bdf8,#3b0764)' },
+  { id: 'stk_mountain', nameTr: 'Altın Dağlar', kind: 'video', sampleTheme: 'golden_mountains', duration: 5, swatch: 'linear-gradient(135deg,#f97316,#fde047)' },
+  { id: 'stk_ocean', nameTr: 'Gün Batımı Okyanus', kind: 'video', sampleTheme: 'sunset_ocean', duration: 5, swatch: 'linear-gradient(135deg,#f86d70,#1d2b64)' },
+  { id: 'stk_neon', nameTr: 'Neon Stüdyo', kind: 'video', sampleTheme: 'neon_studio', duration: 4, swatch: 'linear-gradient(135deg,#00e5ff,#1d1136)' },
+  { id: 'stk_chroma', nameTr: 'Yeşil Ekran Rozet', kind: 'image', duration: 4, swatch: 'linear-gradient(135deg,#00d246,#00e5ff)' },
+];
+
+export function createStockMediaAsset(stockId: string): MediaAsset {
+  const def = STOCK_PRESETS.find((s) => s.id === stockId) || STOCK_PRESETS[0];
+  if (def.kind === 'image') {
+    const url = createGreenScreenSampleDataUrl();
+    return {
+      id: uid('asset'),
+      name: def.nameTr,
+      kind: 'image',
+      mime: 'image/png',
+      duration: def.duration,
+      width: 360,
+      height: 360,
+      sizeBytes: url.length,
+      objectUrl: url,
+      thumbnails: [url],
+      waveform: [],
+      isSample: true,
+    };
+  }
+  return {
+    id: uid('asset'),
+    name: def.nameTr,
+    kind: 'video',
+    mime: 'video/procedural',
+    duration: def.duration,
+    width: 1280,
+    height: 720,
+    sizeBytes: 0,
+    objectUrl: '',
+    thumbnails: createThumbnailForTheme(def.sampleTheme || 'cyber_city'),
+    waveform: [],
+    isSample: true,
+    sampleTheme: def.sampleTheme || 'cyber_city',
+  };
 }
 
 export function createThumbnailForTheme(theme: string): string[] {

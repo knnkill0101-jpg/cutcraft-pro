@@ -75,7 +75,7 @@ export function openAboutModal(): void {
             <span class="cc-about-creator-label">${t('aboutCreatorLabel')}</span>
             <strong class="cc-about-creator-badge">${t('aboutCreatorValue')}</strong>
           </div>
-          <p class="cc-about-tagline">CutCraft Pro v1.0.0 — ${t('appTagline')}</p>
+          <p class="cc-about-tagline">CutCraft Pro v2.0.0 — ${t('appTagline')}</p>
         </div>
 
         <div class="cc-about-license-box">

@@ -12,9 +12,12 @@ import type {
   ProjectState,
   VoiceEffectType,
 } from '../types/editor';
-import { createBaseClip, uid, upsertKeyframe } from '../engine/Keyframes';
+import { createBaseClip, createDefaultTracks, uid, upsertKeyframe } from '../engine/Keyframes';
 import { SPEED_CURVE_PRESETS } from '../engine/SpeedEngine';
 import { VIDEO_EFFECTS } from '../engine/EffectsEngine';
+import { TRANSITIONS } from '../engine/TransitionsEngine';
+import { CLIP_ANIMATIONS } from '../engine/AnimationsEngine';
+import { buildTemplateProject, VIDEO_TEMPLATES } from '../engine/TemplatesEngine';
 import { BUILTIN_AUDIO_PRESETS, detectBeatsFromWaveform, detectSilentRanges, synthesizePresetWav } from '../engine/AudioEngine';
 import { buildKaraokeWords, defaultTextStyle, TEXT_TEMPLATES } from '../engine/TextAndStickers';
 
@@ -455,12 +458,85 @@ export function executeAITool(
       return { ok: true, note: `En/boy oranı ${project.meta.aspectRatio} yapıldı` };
     }
 
-    case 'set_canvas_bg': {
+    case 'set_canvas_bg':
+    case 'set_canvas_background': {
       project.background.mode = (args.mode as ProjectState['background']['mode']) || 'blur';
       if (typeof args.color1 === 'string') project.background.color1 = args.color1;
       if (typeof args.color2 === 'string') project.background.color2 = args.color2;
       if (typeof args.blurAmount === 'number') project.background.blurAmount = args.blurAmount;
+      if (typeof args.patternId === 'string') project.background.patternId = args.patternId;
       return { ok: true, note: `Arka plan: ${project.background.mode}` };
+    }
+
+    case 'apply_animation': {
+      const clip = findTargetClip();
+      if (!clip) return { ok: false, note: 'Animasyon uygulanacak klip bulunamadı' };
+      const animId = String(args.animationId || 'zoom_in');
+      const def = CLIP_ANIMATIONS.find((a) => a.id === animId);
+      const group = (args.group as 'in' | 'out' | 'combo') || def?.group || 'in';
+      const dur = Math.max(0.2, Math.min(clip.duration, Number(args.duration ?? 0.55)));
+      if (group === 'out') {
+        clip.animationOut = { id: animId, duration: dur };
+      } else if (group === 'combo') {
+        clip.animationCombo = { id: animId, duration: clip.duration };
+      } else {
+        clip.animationIn = { id: animId, duration: dur };
+      }
+      return {
+        ok: true,
+        note: `Animasyon (${group.toUpperCase()}): ${def?.nameTr || animId}`,
+        highlightClipId: clip.id,
+      };
+    }
+
+    case 'apply_template': {
+      const tplId = String(args.templateId || 'tiktok_beat');
+      const def = VIDEO_TEMPLATES.find((t) => t.id === tplId) || VIDEO_TEMPLATES[0];
+      const next = buildTemplateProject(def.id);
+      project.meta.aspectRatio = next.meta.aspectRatio;
+      project.background = next.background;
+      project.tracks = next.tracks.length ? next.tracks : createDefaultTracks();
+      project.clips = next.clips;
+      project.assets = next.assets;
+      project.markers = next.markers;
+      const firstV = project.clips.find((c) => c.type === 'video');
+      hooks.setSelectedClipId(firstV?.id || null);
+      return { ok: true, note: `Şablon uygulandı: ${def.nameTr}`, highlightClipId: firstV?.id, seekTime: 0 };
+    }
+
+    case 'add_adjustment_layer': {
+      const trk = project.tracks.find((t) => t.type === 'effect');
+      if (!trk) return { ok: false, note: 'Efekt/Ayar kanalı bulunamadı' };
+      const st = Math.max(0, Number(args.startTime ?? hooks.getCurrentTime()));
+      const dur = Math.max(0.5, Number(args.duration ?? 3.5));
+      const adjClip = createBaseClip({
+        trackId: trk.id,
+        type: 'adjustment',
+        name: String(args.name || 'Ayar Katmanı'),
+        startTime: st,
+        duration: dur,
+        filter: typeof args.filterId === 'string' ? { id: args.filterId, intensity: 85 } : { id: 'teal_orange', intensity: 80 },
+      });
+      if (typeof args.contrast === 'number') adjClip.colorAdjust.contrast = args.contrast;
+      if (typeof args.saturation === 'number') adjClip.colorAdjust.saturation = args.saturation;
+      project.clips.push(adjClip);
+      hooks.setSelectedClipId(adjClip.id);
+      return { ok: true, note: 'Global ayar katmanı eklendi', highlightClipId: adjClip.id, seekTime: st };
+    }
+
+    case 'apply_transition_all': {
+      const transId = String(args.transitionId || TRANSITIONS[0].id);
+      const dur = Math.max(0.2, Math.min(2, Number(args.duration ?? 0.5)));
+      const videoClips = project.clips
+        .filter((c) => c.trackId === 'track_video' || c.type === 'video')
+        .sort((a, b) => a.startTime - b.startTime);
+      let applied = 0;
+      for (let i = 0; i < videoClips.length - 1; i++) {
+        videoClips[i].transitionOut = { id: transId, duration: dur };
+        videoClips[i + 1].transitionIn = { id: transId, duration: dur };
+        applied++;
+      }
+      return { ok: true, note: `${applied} kesime ${transId} geçişi uygulandı` };
     }
 
     default:

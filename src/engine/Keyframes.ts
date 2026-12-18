@@ -148,12 +148,12 @@ export function createBaseClip(partial: Partial<Clip> & Pick<Clip, 'trackId' | '
 
 export function createDefaultTracks(): Track[] {
   const defs: Array<{ id: string; name: string; type: TrackType; order: number; height: number }> = [
-    { id: 'track_effect', name: 'Efekt & Filtre', type: 'effect', order: 0, height: 38 },
-    { id: 'track_text', name: 'Metin & Altyazı', type: 'text', order: 1, height: 42 },
-    { id: 'track_sticker', name: 'Çıkartmalar', type: 'sticker', order: 2, height: 38 },
-    { id: 'track_overlay', name: 'Bindirme (PIP)', type: 'overlay', order: 3, height: 50 },
-    { id: 'track_video', name: 'Ana Video', type: 'video', order: 4, height: 64 },
-    { id: 'track_audio', name: 'Ses & Müzik', type: 'audio', order: 5, height: 48 },
+    { id: 'track_video', name: 'Ana Video', type: 'video', order: 0, height: 62 },
+    { id: 'track_audio', name: 'Ses & Müzik', type: 'audio', order: 1, height: 44 },
+    { id: 'track_text', name: 'Metin & Altyazı', type: 'text', order: 2, height: 38 },
+    { id: 'track_overlay', name: 'Bindirme (PIP)', type: 'overlay', order: 3, height: 46 },
+    { id: 'track_effect', name: 'Efekt & Ayar', type: 'effect', order: 4, height: 36 },
+    { id: 'track_sticker', name: 'Çıkartmalar', type: 'sticker', order: 5, height: 36 },
   ];
   return defs.map((d) => ({ ...d, muted: false, hidden: false, locked: false }));
 }

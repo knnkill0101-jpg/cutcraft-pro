@@ -4,7 +4,7 @@ export interface FilterPreset {
   id: string;
   nameTr: string;
   nameEn: string;
-  category: 'cinema' | 'film' | 'retro' | 'vlog' | 'bw' | 'cyber' | 'warm' | 'moody' | 'nature';
+  category: 'life' | 'cinema' | 'food' | 'retro' | 'bw' | 'nature';
   cssFilter: string;
   tintColor?: string;
   tintAlpha?: number;
@@ -14,50 +14,72 @@ export interface FilterPreset {
 }
 
 export const FILTER_PRESETS: FilterPreset[] = [
-  { id: 'none', nameTr: 'Orijinal', nameEn: 'Original', category: 'vlog', cssFilter: 'none', swatch: '#2c3344' },
-  // Cinema
+  { id: 'none', nameTr: 'Orijinal', nameEn: 'Original', category: 'life', cssFilter: 'none', swatch: '#2c3344' },
+  // Life / Vlog / Social (13)
+  { id: 'clean_vlog', nameTr: 'Temiz Vlog', nameEn: 'Clean Vlog', category: 'life', cssFilter: 'brightness(1.06) contrast(1.08) saturate(1.14)', swatch: 'linear-gradient(135deg,#48cae4,#90e0ef)' },
+  { id: 'fresh_morning', nameTr: 'Taze Sabah', nameEn: 'Fresh Morning', category: 'life', cssFilter: 'brightness(1.1) contrast(1.04) saturate(1.18)', tintColor: '#caf0f8', tintAlpha: 0.14, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#00b4d8,#caf0f8)' },
+  { id: 'creamy_skin', nameTr: 'Yumuşak Portre', nameEn: 'Creamy Portrait', category: 'life', cssFilter: 'brightness(1.08) contrast(0.96) saturate(1.06)', tintColor: '#ffddd2', tintAlpha: 0.14, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#e29578,#ffddd2)' },
+  { id: 'vivid_pop', nameTr: 'Canlı Sosyal', nameEn: 'Vivid Pop', category: 'life', cssFilter: 'contrast(1.18) saturate(1.48) brightness(1.03)', swatch: 'linear-gradient(135deg,#ff4d6d,#ffbe0b)' },
+  { id: 'crisp_hd', nameTr: 'Keskin HD', nameEn: 'Crisp HD', category: 'life', cssFilter: 'contrast(1.2) saturate(1.15) brightness(1.02)', swatch: 'linear-gradient(135deg,#00e5ff,#0077b6)' },
+  { id: 'opal_glow', nameTr: 'Opal Işıltı', nameEn: 'Opal Glow', category: 'life', cssFilter: 'brightness(1.12) contrast(0.95) saturate(1.18)', tintColor: '#f5d0fe', tintAlpha: 0.16, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#e879f9,#c4b5fd)' },
+  { id: 'tokyo_pastel', nameTr: 'Tokyo Pastel', nameEn: 'Tokyo Pastel', category: 'life', cssFilter: 'brightness(1.09) saturate(1.12) contrast(0.94)', tintColor: '#a5f3fc', tintAlpha: 0.16, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#67e8f9,#f9a8d4)' },
+  { id: 'golden_hour', nameTr: 'Altın Saat', nameEn: 'Golden Hour', category: 'life', cssFilter: 'sepia(0.24) saturate(1.32) brightness(1.06)', tintColor: '#ff9e00', tintAlpha: 0.18, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#ff6d00,#ffd166)' },
+  { id: 'sunset_glow', nameTr: 'Gün Batımı', nameEn: 'Sunset Glow', category: 'life', cssFilter: 'contrast(1.1) saturate(1.38)', tintColor: '#ff4d6d', tintAlpha: 0.16, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#ff4d6d,#ff9f1c)' },
+  { id: 'honey_amber', nameTr: 'Bal Kehribarı', nameEn: 'Honey Amber', category: 'life', cssFilter: 'sepia(0.28) brightness(1.04) contrast(1.12)', tintColor: '#e09f3e', tintAlpha: 0.15, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#9e2a2b,#e09f3e)' },
+  { id: 'miami_teal', nameTr: 'Miami Yazı', nameEn: 'Miami Vibe', category: 'life', cssFilter: 'contrast(1.16) saturate(1.38) brightness(1.04)', tintColor: '#14b8a6', tintAlpha: 0.14, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#06b6d4,#fb7185)' },
+  { id: 'sunset_blush', nameTr: 'Pembe Şafak', nameEn: 'Sunset Blush', category: 'life', cssFilter: 'brightness(1.06) saturate(1.25)', tintColor: '#fb7185', tintAlpha: 0.15, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#f43f5e,#fcd34d)' },
+
+  // Cinema & Cyber (13)
   { id: 'teal_orange', nameTr: 'Turkuaz & Turuncu', nameEn: 'Teal & Orange', category: 'cinema', cssFilter: 'contrast(1.16) saturate(1.22) brightness(0.98)', tintColor: '#ff7a18', tintAlpha: 0.14, tintBlend: 'soft-light', vignette: 24, swatch: 'linear-gradient(135deg,#0d6b7c,#ff7a18)' },
   { id: 'oppenheimer', nameTr: 'Altın Sinema', nameEn: 'Gold Cinema', category: 'cinema', cssFilter: 'contrast(1.22) saturate(0.88) sepia(0.22)', tintColor: '#ffb347', tintAlpha: 0.16, tintBlend: 'overlay', vignette: 35, swatch: 'linear-gradient(135deg,#3b2b18,#d4a04a)' },
   { id: 'blockbuster', nameTr: 'Gişe Filmi', nameEn: 'Blockbuster', category: 'cinema', cssFilter: 'contrast(1.25) saturate(1.12) brightness(0.94)', tintColor: '#1e6091', tintAlpha: 0.18, tintBlend: 'color', vignette: 30, swatch: 'linear-gradient(135deg,#0b2545,#4ea8de)' },
   { id: 'dune_sand', nameTr: 'Çöl Kumu', nameEn: 'Dune Sand', category: 'cinema', cssFilter: 'sepia(0.32) contrast(1.18) saturate(0.92)', tintColor: '#d99b52', tintAlpha: 0.2, tintBlend: 'soft-light', vignette: 22, swatch: 'linear-gradient(135deg,#7f5539,#ddb892)' },
   { id: 'blade_noir', nameTr: 'Neon Noir', nameEn: 'Blade Noir', category: 'cinema', cssFilter: 'contrast(1.32) brightness(0.92) saturate(1.35)', tintColor: '#00c2ff', tintAlpha: 0.18, tintBlend: 'screen', vignette: 40, swatch: 'linear-gradient(135deg,#0f172a,#00e5ff)' },
-  // Film
-  { id: 'kodak_portra', nameTr: 'Kodak Portra', nameEn: 'Kodak Portra', category: 'film', cssFilter: 'contrast(1.06) saturate(1.12) brightness(1.04) sepia(0.09)', tintColor: '#ffd6a5', tintAlpha: 0.12, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#e5989b,#ffcdb2)' },
-  { id: 'fuji_velvia', nameTr: 'Fuji Velvia', nameEn: 'Fuji Velvia', category: 'film', cssFilter: 'contrast(1.18) saturate(1.42)', tintColor: '#3a86ff', tintAlpha: 0.08, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#1d3557,#e63946)' },
-  { id: 'cinestill_800', nameTr: 'CineStill 800T', nameEn: 'CineStill 800T', category: 'film', cssFilter: 'contrast(1.15) saturate(1.18) hue-rotate(-8deg)', tintColor: '#00b4d8', tintAlpha: 0.16, tintBlend: 'soft-light', vignette: 20, swatch: 'linear-gradient(135deg,#03045e,#00b4d8)' },
-  { id: 'agfa_vista', nameTr: 'Agfa Vista', nameEn: 'Agfa Vista', category: 'film', cssFilter: 'contrast(1.12) saturate(1.24) brightness(1.02)', tintColor: '#fb8500', tintAlpha: 0.1, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#fb8500,#ffb703)' },
-  { id: 'polaroid_600', nameTr: 'Polaroid 600', nameEn: 'Polaroid 600', category: 'film', cssFilter: 'sepia(0.18) contrast(0.96) brightness(1.07) saturate(0.95)', tintColor: '#bde0fe', tintAlpha: 0.15, tintBlend: 'lighten', swatch: 'linear-gradient(135deg,#a2d2ff,#ffafcc)' },
-  // Retro
+  { id: 'cyberpunk', nameTr: 'Cyberpunk', nameEn: 'Cyberpunk', category: 'cinema', cssFilter: 'contrast(1.28) saturate(1.55) hue-rotate(-14deg)', tintColor: '#bc13fe', tintAlpha: 0.2, tintBlend: 'screen', vignette: 28, swatch: 'linear-gradient(135deg,#00e5ff,#bc13fe)' },
+  { id: 'tokyo_night', nameTr: 'Tokyo Gecesi', nameEn: 'Tokyo Night', category: 'cinema', cssFilter: 'contrast(1.24) saturate(1.35) brightness(0.93)', tintColor: '#ff007f', tintAlpha: 0.16, tintBlend: 'soft-light', vignette: 32, swatch: 'linear-gradient(135deg,#1a1b4b,#ff007f)' },
+  { id: 'matrix_green', nameTr: 'Matrix Yeşili', nameEn: 'Matrix Green', category: 'cinema', cssFilter: 'contrast(1.3) saturate(0.9) hue-rotate(42deg)', tintColor: '#00ff66', tintAlpha: 0.18, tintBlend: 'color', vignette: 36, swatch: 'linear-gradient(135deg,#002b11,#00ff66)' },
+  { id: 'synthwave', nameTr: 'Synthwave 84', nameEn: 'Synthwave 84', category: 'cinema', cssFilter: 'contrast(1.22) saturate(1.48)', tintColor: '#7209b7', tintAlpha: 0.22, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#f72585,#7209b7)' },
+  { id: 'dark_moody', nameTr: 'Karanlık Atmosfer', nameEn: 'Dark Moody', category: 'cinema', cssFilter: 'brightness(0.86) contrast(1.26) saturate(0.76)', tintColor: '#1b263b', tintAlpha: 0.24, tintBlend: 'multiply', vignette: 44, swatch: 'linear-gradient(135deg,#0d1b2a,#415a77)' },
+  { id: 'nordic_cold', nameTr: 'Kuzey Soğuğu', nameEn: 'Nordic Cold', category: 'cinema', cssFilter: 'contrast(1.14) saturate(0.78) brightness(0.97)', tintColor: '#4895ef', tintAlpha: 0.2, tintBlend: 'color', vignette: 26, swatch: 'linear-gradient(135deg,#1d3557,#a8dadc)' },
+  { id: 'velvet_wine', nameTr: 'Kadife Bordo', nameEn: 'Velvet Wine', category: 'cinema', cssFilter: 'contrast(1.22) saturate(1.08) brightness(0.94)', tintColor: '#881337', tintAlpha: 0.2, tintBlend: 'soft-light', vignette: 34, swatch: 'linear-gradient(135deg,#4c0519,#e11d48)' },
+  { id: 'obsidian_noir', nameTr: 'Obsidyen Sinema', nameEn: 'Obsidian Cinema', category: 'cinema', cssFilter: 'contrast(1.36) brightness(0.88) saturate(0.82)', tintColor: '#312e81', tintAlpha: 0.18, tintBlend: 'multiply', vignette: 42, swatch: 'linear-gradient(135deg,#020617,#312e81)' },
+
+  // Food & Cafe (7)
+  { id: 'espresso_rich', nameTr: 'Espresso Kahve', nameEn: 'Rich Espresso', category: 'food', cssFilter: 'contrast(1.18) saturate(1.22) brightness(0.97)', tintColor: '#78350f', tintAlpha: 0.16, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#451a03,#b45309)' },
+  { id: 'latte_warm', nameTr: 'Krema Latte', nameEn: 'Warm Latte', category: 'food', cssFilter: 'brightness(1.08) sepia(0.14) saturate(1.18)', tintColor: '#fde68a', tintAlpha: 0.14, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#d97706,#fef3c7)' },
+  { id: 'fresh_salad', nameTr: 'Taze Gurme', nameEn: 'Fresh Gourmet', category: 'food', cssFilter: 'brightness(1.08) contrast(1.12) saturate(1.42)', swatch: 'linear-gradient(135deg,#16a34a,#facc15)' },
+  { id: 'dessert_sweet', nameTr: 'Tatlı Vitrini', nameEn: 'Sweet Pastry', category: 'food', cssFilter: 'brightness(1.11) saturate(1.3) contrast(1.04)', tintColor: '#fbcfe8', tintAlpha: 0.16, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#f472b6,#fde047)' },
+  { id: 'cafe_morning', nameTr: 'Kafe Sabahı', nameEn: 'Morning Cafe', category: 'food', cssFilter: 'brightness(1.07) sepia(0.12) contrast(1.09)', tintColor: '#fed7aa', tintAlpha: 0.15, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#9a3412,#fdba74)' },
+  { id: 'spicy_grill', nameTr: 'Sıcak Izgara', nameEn: 'Hot Grill', category: 'food', cssFilter: 'contrast(1.22) saturate(1.44)', tintColor: '#ea580c', tintAlpha: 0.15, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#991b1b,#fb923c)' },
+  { id: 'citrus_punch', nameTr: 'Narenciye Canlı', nameEn: 'Citrus Punch', category: 'food', cssFilter: 'brightness(1.09) contrast(1.15) saturate(1.5)', swatch: 'linear-gradient(135deg,#f97316,#fde047)' },
+
+  // Retro & Film (11)
+  { id: 'kodak_portra', nameTr: 'Kodak Portra', nameEn: 'Kodak Portra', category: 'retro', cssFilter: 'contrast(1.06) saturate(1.12) brightness(1.04) sepia(0.09)', tintColor: '#ffd6a5', tintAlpha: 0.12, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#e5989b,#ffcdb2)' },
+  { id: 'fuji_velvia', nameTr: 'Fuji Velvia', nameEn: 'Fuji Velvia', category: 'retro', cssFilter: 'contrast(1.18) saturate(1.42)', tintColor: '#3a86ff', tintAlpha: 0.08, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#1d3557,#e63946)' },
+  { id: 'cinestill_800', nameTr: 'CineStill 800T', nameEn: 'CineStill 800T', category: 'retro', cssFilter: 'contrast(1.15) saturate(1.18) hue-rotate(-8deg)', tintColor: '#00b4d8', tintAlpha: 0.16, tintBlend: 'soft-light', vignette: 20, swatch: 'linear-gradient(135deg,#03045e,#00b4d8)' },
+  { id: 'agfa_vista', nameTr: 'Agfa Vista', nameEn: 'Agfa Vista', category: 'retro', cssFilter: 'contrast(1.12) saturate(1.24) brightness(1.02)', tintColor: '#fb8500', tintAlpha: 0.1, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#fb8500,#ffb703)' },
+  { id: 'polaroid_600', nameTr: 'Polaroid 600', nameEn: 'Polaroid 600', category: 'retro', cssFilter: 'sepia(0.18) contrast(0.96) brightness(1.07) saturate(0.95)', tintColor: '#bde0fe', tintAlpha: 0.15, tintBlend: 'lighten', swatch: 'linear-gradient(135deg,#a2d2ff,#ffafcc)' },
   { id: 'vhs_90s', nameTr: '90lar VHS', nameEn: '90s VHS', category: 'retro', cssFilter: 'contrast(1.14) saturate(1.25) sepia(0.16)', tintColor: '#ff006e', tintAlpha: 0.12, tintBlend: 'screen', vignette: 28, swatch: 'linear-gradient(135deg,#8338ec,#ff006e)' },
   { id: 'vintage_sepia', nameTr: 'Eski Sepya', nameEn: 'Vintage Sepia', category: 'retro', cssFilter: 'sepia(0.68) contrast(1.12) brightness(0.96)', vignette: 32, swatch: 'linear-gradient(135deg,#582f0e,#b08968)' },
   { id: 'super8_warm', nameTr: 'Super 8mm', nameEn: 'Super 8mm', category: 'retro', cssFilter: 'sepia(0.35) contrast(1.22) saturate(1.15)', tintColor: '#f77f00', tintAlpha: 0.16, tintBlend: 'overlay', vignette: 36, swatch: 'linear-gradient(135deg,#780000,#f77f00)' },
   { id: 'faded_70s', nameTr: 'Soluk 70ler', nameEn: 'Faded 70s', category: 'retro', cssFilter: 'contrast(0.88) brightness(1.06) sepia(0.26) saturate(0.85)', tintColor: '#e9c46a', tintAlpha: 0.18, tintBlend: 'lighten', swatch: 'linear-gradient(135deg,#e76f51,#e9c46a)' },
-  // Vlog
-  { id: 'clean_vlog', nameTr: 'Temiz Vlog', nameEn: 'Clean Vlog', category: 'vlog', cssFilter: 'brightness(1.06) contrast(1.08) saturate(1.14)', swatch: 'linear-gradient(135deg,#48cae4,#90e0ef)' },
-  { id: 'fresh_morning', nameTr: 'Taze Sabah', nameEn: 'Fresh Morning', category: 'vlog', cssFilter: 'brightness(1.1) contrast(1.04) saturate(1.18)', tintColor: '#caf0f8', tintAlpha: 0.14, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#00b4d8,#caf0f8)' },
-  { id: 'creamy_skin', nameTr: 'Yumuşak Portre', nameEn: 'Creamy Portrait', category: 'vlog', cssFilter: 'brightness(1.08) contrast(0.96) saturate(1.06)', tintColor: '#ffddd2', tintAlpha: 0.14, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#e29578,#ffddd2)' },
-  { id: 'vivid_pop', nameTr: 'Canlı Sosyal', nameEn: 'Vivid Pop', category: 'vlog', cssFilter: 'contrast(1.18) saturate(1.48) brightness(1.03)', swatch: 'linear-gradient(135deg,#ff4d6d,#ffbe0b)' },
-  { id: 'crisp_hd', nameTr: 'Keskin HD', nameEn: 'Crisp HD', category: 'vlog', cssFilter: 'contrast(1.2) saturate(1.15) brightness(1.02)', swatch: 'linear-gradient(135deg,#00e5ff,#0077b6)' },
-  // B&W
+  { id: 'mocha_mousse', nameTr: 'Mocha Nostalji', nameEn: 'Mocha Nostalgia', category: 'retro', cssFilter: 'sepia(0.22) contrast(1.05) brightness(0.99)', tintColor: '#92400e', tintAlpha: 0.14, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#78350f,#d6d3d1)' },
+  { id: 'desert_rose', nameTr: 'Çöl Gülü Film', nameEn: 'Desert Rose', category: 'retro', cssFilter: 'sepia(0.16) saturate(1.18) contrast(1.08)', tintColor: '#e11d48', tintAlpha: 0.12, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#be123c,#fda4af)' },
+
+  // B&W (6)
   { id: 'leica_mono', nameTr: 'Leica Siyah-Beyaz', nameEn: 'Leica Mono', category: 'bw', cssFilter: 'grayscale(1) contrast(1.38) brightness(0.98)', vignette: 24, swatch: 'linear-gradient(135deg,#111,#888)' },
   { id: 'silver_noir', nameTr: 'Gümüş Noir', nameEn: 'Silver Noir', category: 'bw', cssFilter: 'grayscale(1) contrast(1.55) brightness(0.9)', vignette: 42, swatch: 'linear-gradient(135deg,#000,#555)' },
   { id: 'soft_bw', nameTr: 'Yumuşak S&B', nameEn: 'Soft B&W', category: 'bw', cssFilter: 'grayscale(1) contrast(1.05) brightness(1.08)', swatch: 'linear-gradient(135deg,#444,#ddd)' },
   { id: 'high_key_bw', nameTr: 'Parlak S&B', nameEn: 'High Key B&W', category: 'bw', cssFilter: 'grayscale(1) brightness(1.18) contrast(1.22)', swatch: 'linear-gradient(135deg,#999,#fff)' },
-  // Cyber / Neon
-  { id: 'cyberpunk', nameTr: 'Cyberpunk', nameEn: 'Cyberpunk', category: 'cyber', cssFilter: 'contrast(1.28) saturate(1.55) hue-rotate(-14deg)', tintColor: '#bc13fe', tintAlpha: 0.2, tintBlend: 'screen', vignette: 28, swatch: 'linear-gradient(135deg,#00e5ff,#bc13fe)' },
-  { id: 'tokyo_night', nameTr: 'Tokyo Gecesi', nameEn: 'Tokyo Night', category: 'cyber', cssFilter: 'contrast(1.24) saturate(1.35) brightness(0.93)', tintColor: '#ff007f', tintAlpha: 0.16, tintBlend: 'soft-light', vignette: 32, swatch: 'linear-gradient(135deg,#1a1b4b,#ff007f)' },
-  { id: 'matrix_green', nameTr: 'Matrix Yeşili', nameEn: 'Matrix Green', category: 'cyber', cssFilter: 'contrast(1.3) saturate(0.9) hue-rotate(42deg)', tintColor: '#00ff66', tintAlpha: 0.18, tintBlend: 'color', vignette: 36, swatch: 'linear-gradient(135deg,#002b11,#00ff66)' },
-  { id: 'synthwave', nameTr: 'Synthwave 84', nameEn: 'Synthwave 84', category: 'cyber', cssFilter: 'contrast(1.22) saturate(1.48)', tintColor: '#7209b7', tintAlpha: 0.22, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#f72585,#7209b7)' },
-  // Warm
-  { id: 'golden_hour', nameTr: 'Altın Saat', nameEn: 'Golden Hour', category: 'warm', cssFilter: 'sepia(0.24) saturate(1.32) brightness(1.06)', tintColor: '#ff9e00', tintAlpha: 0.18, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#ff6d00,#ffd166)' },
-  { id: 'sunset_glow', nameTr: 'Gün Batımı', nameEn: 'Sunset Glow', category: 'warm', cssFilter: 'contrast(1.1) saturate(1.38)', tintColor: '#ff4d6d', tintAlpha: 0.16, tintBlend: 'overlay', swatch: 'linear-gradient(135deg,#ff4d6d,#ff9f1c)' },
-  { id: 'honey_amber', nameTr: 'Bal Kehribarı', nameEn: 'Honey Amber', category: 'warm', cssFilter: 'sepia(0.28) brightness(1.04) contrast(1.12)', tintColor: '#e09f3e', tintAlpha: 0.15, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#9e2a2b,#e09f3e)' },
-  // Moody
-  { id: 'dark_moody', nameTr: 'Karanlık Atmosfer', nameEn: 'Dark Moody', category: 'moody', cssFilter: 'brightness(0.86) contrast(1.26) saturate(0.76)', tintColor: '#1b263b', tintAlpha: 0.24, tintBlend: 'multiply', vignette: 44, swatch: 'linear-gradient(135deg,#0d1b2a,#415a77)' },
-  { id: 'nordic_cold', nameTr: 'Kuzey Soğuğu', nameEn: 'Nordic Cold', category: 'moody', cssFilter: 'contrast(1.14) saturate(0.78) brightness(0.97)', tintColor: '#4895ef', tintAlpha: 0.2, tintBlend: 'color', vignette: 26, swatch: 'linear-gradient(135deg,#1d3557,#a8dadc)' },
+  { id: 'silver_halide', nameTr: 'Gümüş Baskı', nameEn: 'Silver Halide', category: 'bw', cssFilter: 'grayscale(1) contrast(1.28) brightness(1.02)', vignette: 18, swatch: 'linear-gradient(135deg,#27272a,#d4d4d8)' },
+
+  // Nature (7)
   { id: 'emerald_forest', nameTr: 'Zümrüt Orman', nameEn: 'Emerald Forest', category: 'nature', cssFilter: 'contrast(1.16) saturate(1.12)', tintColor: '#2d6a4f', tintAlpha: 0.18, tintBlend: 'soft-light', vignette: 24, swatch: 'linear-gradient(135deg,#1b4332,#52b788)' },
   { id: 'autumn_leaf', nameTr: 'Sonbahar', nameEn: 'Autumn Leaf', category: 'nature', cssFilter: 'sepia(0.22) saturate(1.28) contrast(1.12)', tintColor: '#bc4749', tintAlpha: 0.16, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#bc4749,#f2cc8f)' },
   { id: 'anime_sky', nameTr: 'Anime Gökyüzü', nameEn: 'Anime Sky', category: 'nature', cssFilter: 'brightness(1.08) contrast(1.16) saturate(1.48)', tintColor: '#00bbf9', tintAlpha: 0.12, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#00bbf9,#fee440)' },
+  { id: 'nordic_ice', nameTr: 'Buzul Mavisi', nameEn: 'Glacier Blue', category: 'nature', cssFilter: 'brightness(1.05) contrast(1.12) saturate(0.92)', tintColor: '#38bdf8', tintAlpha: 0.16, tintBlend: 'screen', swatch: 'linear-gradient(135deg,#0284c7,#e0f2fe)' },
+  { id: 'forest_moss', nameTr: 'Yosun Yeşili', nameEn: 'Deep Moss', category: 'nature', cssFilter: 'contrast(1.2) saturate(1.08) brightness(0.95)', tintColor: '#15803d', tintAlpha: 0.16, tintBlend: 'multiply', vignette: 22, swatch: 'linear-gradient(135deg,#14532d,#4ade80)' },
+  { id: 'alpine_breeze', nameTr: 'Alp Esintisi', nameEn: 'Alpine Breeze', category: 'nature', cssFilter: 'contrast(1.14) saturate(1.22) brightness(1.04)', tintColor: '#22d3ee', tintAlpha: 0.1, tintBlend: 'soft-light', swatch: 'linear-gradient(135deg,#0891b2,#a5f3fc)' },
 ];
 
 export function buildCssFilterString(adjust: ColorAdjustProps, filterId: string, filterIntensity: number): string {
